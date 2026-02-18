@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Chill Dashboard</title>
+  <!-- Premium font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-gradient"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <!-- Logo = shortcut ke dashboard -->
+        <button class="logo-button" id="homeButton" type="button" aria-label="Kembali ke beranda">
+          <span class="logo-dot"></span>
+        </button>
+        <div class="app-title">
+          <span class="title-main">Daily Chill Dashboard</span>
+          <span class="title-sub">Kelola tugas & keuangan dengan santai</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="theme-switcher">
+          <span class="theme-label">Warna langit</span>
+          <label class="color-circle">
+            <input type="color" id="themeColorPicker" aria-label="Pilih warna langit" />
+          </label>
+        </div>
+        <div class="today-pill" id="todayPill"></div>
+      </div>
+    </header>
+
+    <main class="views" id="viewsRoot">
+      <!--
+        Single-view mode:
+        - Home (menu grid) adalah state awal
+        - Klik card akan membuka view spesifik
+        - Tiap view punya Back button sendiri
+      -->
+
+      <!-- HOME / MAIN MENU -->
+      <section class="view is-active" data-view="home" id="viewHome">
+        <section class="card home-card">
+          <header class="card-header">
+            <div class="card-title">
+              <h2>Dashboard</h2>
+              <p class="card-subtitle">Pilih fitur yang ingin kamu buka.</p>
+            </div>
+            <span class="card-badge">Premium Chill</span>
+          </header>
+
+          <div class="app-grid">
+            <button type="button" class="app-tile" data-target="todo">
+              <span class="app-icon app-icon-todo" aria-hidden="true"></span>
+              <span class="app-name">To‑Do List</span>
+              <span class="app-desc">Atur tugas harian</span>
+            </button>
+            <button type="button" class="app-tile" data-target="money">
+              <span class="app-icon app-icon-money" aria-hidden="true"></span>
+              <span class="app-name">Money Tracker</span>
+              <span class="app-desc">Catat pemasukan & pengeluaran</span>
+            </button>
+            <button type="button" class="app-tile" data-target="habit">
+              <span class="app-icon app-icon-habit" aria-hidden="true"></span>
+              <span class="app-name">Habit Tracker</span>
+              <span class="app-desc">Bangun kebiasaan baik</span>
+            </button>
+            <button type="button" class="app-tile" data-target="notes">
+              <span class="app-icon app-icon-notes" aria-hidden="true"></span>
+              <span class="app-name">Catatan Singkat</span>
+              <span class="app-desc">Simpan ide cepat</span>
+            </button>
+            <button type="button" class="app-tile" data-target="mood">
+              <span class="app-icon app-icon-mood" aria-hidden="true"></span>
+              <span class="app-name">Mood Journal</span>
+              <span class="app-desc">Refleksi harian</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- TO‑DO VIEW -->
+      <section class="view" data-view="todo" id="viewTodo">
+        <section class="card todo-card">
+          <header class="card-header">
+            <button type="button" class="back-btn" data-action="back">
+              ⬅ Kembali ke Dashboard
+            </button>
+            <div class="card-title">
+              <h2>To‑Do List</h2>
+              <p class="card-subtitle">Fokus, satu tugas dalam satu waktu.</p>
+            </div>
+            <span class="card-badge">Fokus</span>
+          </header>
+
+          <form id="todoForm" class="inline-form">
+            <input
+              type="text"
+              id="todoInput"
+              placeholder="Tulis tugas, misal: Olahraga 20 menit"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn primary">Tambah</button>
+          </form>
+
+          <div class="todo-filters">
+            <button type="button" data-filter="all" class="chip chip-active">Semua</button>
+            <button type="button" data-filter="active" class="chip">Aktif</button>
+            <button type="button" data-filter="done" class="chip">Selesai</button>
+          </div>
+
+          <ul id="todoList" class="todo-list"></ul>
+
+          <footer class="card-footer">
+            <span id="todoStats"></span>
+            <button type="button" id="clearDoneBtn" class="link-btn">Bersihkan yang selesai</button>
+          </footer>
+        </section>
+      </section>
+
+      <!-- MONEY VIEW -->
+      <section class="view" data-view="money" id="viewMoney">
+        <section class="card money-card">
+          <header class="card-header">
+            <button type="button" class="back-btn" data-action="back">
+              ⬅ Kembali ke Dashboard
+            </button>
+            <div class="card-title">
+              <h2>Money Tracker</h2>
+              <p class="card-subtitle">Biar rapi, biar tenang.</p>
+            </div>
+            <span class="card-badge money">Terkontrol</span>
+          </header>
+
+          <form id="moneyForm" class="money-form">
+            <input
+              type="text"
+              id="moneyDesc"
+              placeholder="Deskripsi, misal: Kopi pagi"
+              autocomplete="off"
+            />
+            <input
+              type="number"
+              id="moneyAmount"
+              placeholder="Jumlah (contoh: 25000)"
+            />
+            <select id="moneyType">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+            </select>
+            <button type="submit" class="btn primary">Catat</button>
+          </form>
+
+          <div class="money-summary">
+            <div class="pill positive">
+              <span>Pemasukan</span>
+              <strong id="incomeTotal">Rp0</strong>
+            </div>
+            <div class="pill negative">
+              <span>Pengeluaran</span>
+              <strong id="expenseTotal">Rp0</strong>
+            </div>
+            <div class="pill balance">
+              <span>Saldo Hari Ini</span>
+              <strong id="balanceTotal">Rp0</strong>
+            </div>
+          </div>
+
+          <ul id="moneyList" class="money-list"></ul>
+
+          <footer class="card-footer">
+            <button type="button" id="clearMoneyBtn" class="link-btn">
+              Reset catatan hari ini
+            </button>
+          </footer>
+        </section>
+      </section>
+
+      <!-- HABIT VIEW -->
+      <section class="view" data-view="habit" id="viewHabit">
+        <section class="card habit-card">
+          <header class="card-header">
+            <button type="button" class="back-btn" data-action="back">
+              ⬅ Kembali ke Dashboard
+            </button>
+            <div class="card-title">
+              <h2>Habit Tracker</h2>
+              <p class="card-subtitle">Bangun kebiasaan baik setiap hari.</p>
+            </div>
+            <span class="card-badge">Konsisten</span>
+          </header>
+
+          <form id="habitForm" class="inline-form">
+            <input
+              type="text"
+              id="habitInput"
+              placeholder="Nama kebiasaan, misal: Minum air 8 gelas"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn primary">Tambah</button>
+          </form>
+
+          <ul id="habitList" class="habit-list"></ul>
+
+          <footer class="card-footer">
+            <span id="habitStats"></span>
+            <button type="button" id="clearHabitsBtn" class="link-btn">Reset semua habit</button>
+          </footer>
+        </section>
+      </section>
+
+      <!-- NOTES VIEW -->
+      <section class="view" data-view="notes" id="viewNotes">
+        <section class="card notes-card">
+          <header class="card-header">
+            <button type="button" class="back-btn" data-action="back">
+              ⬅ Kembali ke Dashboard
+            </button>
+            <div class="card-title">
+              <h2>Catatan Singkat</h2>
+              <p class="card-subtitle">Simpan ide cepat dan penting.</p>
+            </div>
+            <span class="card-badge">Cepat</span>
+          </header>
+
+          <form id="notesForm" class="notes-form">
+            <input
+              type="text"
+              id="notesTitle"
+              placeholder="Judul catatan (opsional)"
+              autocomplete="off"
+            />
+            <textarea
+              id="notesContent"
+              placeholder="Isi catatan..."
+              rows="3"
+            ></textarea>
+            <button type="submit" class="btn primary">Simpan</button>
+          </form>
+
+          <div class="notes-search">
+            <input
+              type="text"
+              id="notesSearch"
+              placeholder="Cari catatan..."
+            />
+          </div>
+
+          <ul id="notesList" class="notes-list"></ul>
+
+          <footer class="card-footer">
+            <span id="notesStats"></span>
+            <button type="button" id="clearNotesBtn" class="link-btn">Hapus semua catatan</button>
+          </footer>
+        </section>
+      </section>
+
+      <!-- MOOD VIEW -->
+      <section class="view" data-view="mood" id="viewMood">
+        <section class="card mood-card">
+          <header class="card-header">
+            <button type="button" class="back-btn" data-action="back">
+              ⬅ Kembali ke Dashboard
+            </button>
+            <div class="card-title">
+              <h2>Mood Journal</h2>
+              <p class="card-subtitle">Refleksi harian tentang suasana hati.</p>
+            </div>
+            <span class="card-badge">Refleksi</span>
+          </header>
+
+          <form id="moodForm" class="mood-form">
+            <div class="mood-picker">
+              <label>Pilih mood hari ini:</label>
+              <div class="mood-options">
+                <button type="button" data-mood="😊" class="mood-btn">😊 Bahagia</button>
+                <button type="button" data-mood="😐" class="mood-btn">😐 Netral</button>
+                <button type="button" data-mood="😢" class="mood-btn">😢 Sedih</button>
+                <button type="button" data-mood="😡" class="mood-btn">😡 Marah</button>
+                <button type="button" data-mood="😴" class="mood-btn">😴 Lelah</button>
+              </div>
+            </div>
+            <textarea
+              id="moodJournal"
+              placeholder="Ceritakan hari ini... (opsional)"
+              rows="3"
+            ></textarea>
+            <button type="submit" class="btn primary">Simpan</button>
+          </form>
+
+          <ul id="moodList" class="mood-list"></ul>
+
+          <footer class="card-footer">
+            <span id="moodStats"></span>
+            <button type="button" id="clearMoodsBtn" class="link-btn">Hapus semua entri</button>
+          </footer>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Templates untuk elemen dinamis -->
+  <template id="todoItemTemplate">
+    <li class="todo-item">
+      <label class="todo-check">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="todo-main">
+        <span class="todo-text"></span>
+        <span class="todo-time"></span>
+      </div>
+      <button type="button" class="icon-btn delete-btn" aria-label="Hapus tugas">
+        ✕
+      </button>
+    </li>
+  </template>
+
+  <template id="moneyItemTemplate">
+    <li class="money-item">
+      <div class="money-main">
+        <span class="money-desc"></span>
+        <span class="money-meta"></span>
+        <span class="money-time"></span>
+      </div>
+      <span class="money-amount"></span>
+      <button type="button" class="icon-btn delete-btn" aria-label="Hapus catatan">
+        ✕
+      </button>
+    </li>
+  </template>
+
+  <template id="habitItemTemplate">
+    <li class="habit-item">
+      <div class="habit-main">
+        <span class="habit-text"></span>
+        <span class="habit-time"></span>
+      </div>
+      <div class="habit-streak">
+        <span class="streak-count">0</span>
+        <span class="streak-label">hari</span>
+      </div>
+      <button type="button" class="habit-check-btn" aria-label="Tandai selesai hari ini">
+        ✓
+      </button>
+      <button type="button" class="icon-btn delete-btn" aria-label="Hapus habit">
+        ✕
+      </button>
+    </li>
+  </template>
+
+  <template id="notesItemTemplate">
+    <li class="notes-item">
+      <div class="notes-header">
+        <span class="notes-title"></span>
+        <span class="notes-date"></span>
+      </div>
+      <p class="notes-content"></p>
+      <button type="button" class="icon-btn delete-btn" aria-label="Hapus catatan">
+        ✕
+      </button>
+    </li>
+  </template>
+
+  <template id="moodItemTemplate">
+    <li class="mood-item">
+      <div class="mood-header">
+        <span class="mood-emoji"></span>
+        <span class="mood-date"></span>
+      </div>
+      <p class="mood-journal"></p>
+      <button type="button" class="icon-btn delete-btn" aria-label="Hapus entri">
+        ✕
+      </button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
